@@ -1,0 +1,1049 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>✈️ Travel Tic-Tac-Toe Grammar Challenge — Will vs. Be Going To</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+    <style>
+        /* Travel adventure aesthetic & student-friendly typography */
+        body {
+            font-family: 'Nunito', sans-serif;
+            background:
+                radial-gradient(circle at 12% 14%, rgba(125, 211, 252, 0.36) 0%, transparent 40%),
+                radial-gradient(circle at 88% 18%, rgba(253, 230, 138, 0.35) 0%, transparent 42%),
+                radial-gradient(circle at 82% 86%, rgba(153, 246, 228, 0.38) 0%, transparent 42%),
+                radial-gradient(circle at 18% 84%, rgba(254, 205, 211, 0.3) 0%, transparent 40%),
+                linear-gradient(135deg, #f0f9ff 0%, #fffbeb 52%, #f0fdfa 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+            color: #1e293b;
+        }
+
+        h1, h2, h3, .travel-font {
+            font-family: 'Fredoka', sans-serif;
+        }
+
+        .travel-card {
+            background: rgba(255, 255, 255, 0.94);
+            backdrop-filter: blur(10px);
+            box-shadow:
+                0 14px 30px -10px rgba(14, 116, 144, 0.16),
+                0 8px 16px -8px rgba(217, 119, 6, 0.12);
+        }
+
+        .travel-btn {
+            transition: transform 0.16s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.16s ease, background-color 0.2s ease;
+        }
+
+        .travel-btn:hover:not(:disabled) {
+            transform: translateY(-2px) scale(1.02);
+        }
+
+        .travel-btn:active:not(:disabled) {
+            transform: translateY(1px) scale(0.98);
+        }
+
+        @keyframes driftPlane {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-8px) rotate(4deg); }
+        }
+
+        .drift-icon {
+            animation: driftPlane 4s ease-in-out infinite;
+        }
+
+        @keyframes stampPop {
+            0% { transform: scale(0.35) rotate(-14deg); opacity: 0; }
+            70% { transform: scale(1.14) rotate(5deg); opacity: 1; }
+            100% { transform: scale(1) rotate(0deg); opacity: 1; }
+        }
+
+        .stamp-pop {
+            animation: stampPop 0.36s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+        }
+
+        .win-route-square {
+            background: linear-gradient(135deg, #fef08a 0%, #bae6fd 55%, #99f6e4 100%) !important;
+            border-color: #0284c7 !important;
+            box-shadow: 0 0 22px rgba(2, 132, 199, 0.45);
+        }
+
+        @keyframes confettiFall {
+            0% { transform: translateY(-10vh) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(105vh) rotate(720deg); opacity: 0; }
+        }
+
+        .travel-confetti {
+            position: fixed;
+            top: -20px;
+            pointer-events: none;
+            z-index: 60;
+            animation: confettiFall linear forwards;
+        }
+    </style>
+</head>
+<body class="flex flex-col justify-between min-h-screen p-2.5 sm:p-4 md:p-6 relative">
+
+    <!-- Floating Travel Charms Background -->
+    <div aria-hidden="true" class="pointer-events-none fixed inset-0 overflow-hidden z-0">
+        <span class="drift-icon absolute top-16 left-4 text-2xl sm:text-3xl opacity-70">✈️</span>
+        <span class="drift-icon absolute top-28 right-6 text-2xl sm:text-3xl opacity-70" style="animation-delay: 0.7s;">🧭</span>
+        <span class="drift-icon absolute bottom-24 left-6 text-2xl sm:text-3xl opacity-70" style="animation-delay: 1.3s;">🧳</span>
+        <span class="drift-icon absolute bottom-28 right-8 text-2xl sm:text-3xl opacity-70" style="animation-delay: 1.9s;">🌍</span>
+    </div>
+
+    <!-- Top Header & Team Scoreboard -->
+    <header class="relative z-10 w-full max-w-6xl mx-auto travel-card rounded-3xl p-3.5 sm:p-5 mb-4 border-4 border-sky-200">
+        <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+            <!-- Game Title & Travel Badge -->
+            <div class="flex items-center gap-3">
+                <div class="w-13 h-13 sm:w-14 sm:h-14 rounded-2xl bg-gradient-to-br from-sky-200 via-amber-100 to-teal-200 border-2 border-sky-300 flex items-center justify-center text-2xl sm:text-3xl shadow-sm shrink-0">
+                    ✈️
+                </div>
+                <div>
+                    <div class="inline-flex items-center gap-1.5 bg-sky-100 text-sky-800 text-xs font-extrabold px-2.5 py-0.5 rounded-full mb-1">
+                        <span>🧭 Grade 7 ESL</span>
+                        <span>•</span>
+                        <span>World Travel Edition</span>
+                        <span>•</span>
+                        <span>Will vs. Be Going To</span>
+                    </div>
+                    <h1 class="text-xl sm:text-2xl md:text-3xl font-bold text-slate-900 leading-tight">
+                        ✈️ Travel Tic-Tac-Toe Grammar Challenge ✈️
+                    </h1>
+                </div>
+            </div>
+
+            <!-- Team Scores & Action Controls -->
+            <div class="flex flex-wrap items-center justify-between lg:justify-end gap-2 sm:gap-3">
+                <!-- Sky Team (X) Score Card -->
+                <div class="bg-sky-50 border-2 border-sky-300 rounded-2xl px-3.5 py-2 flex items-center gap-2.5 shadow-sm">
+                    <span class="text-xl">✈️</span>
+                    <div>
+                        <div class="text-[11px] font-extrabold uppercase tracking-wide text-sky-700">Sky Team (X)</div>
+                        <div class="text-sm font-extrabold text-slate-900">
+                            Wins: <span id="skyWins" class="text-sky-700">0</span>
+                            <span class="mx-1 text-sky-300">|</span>
+                            Stars: <span id="skyStars" class="text-amber-500">0</span> ⭐
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Explorer Team (O) Score Card -->
+                <div class="bg-amber-50 border-2 border-amber-300 rounded-2xl px-3.5 py-2 flex items-center gap-2.5 shadow-sm">
+                    <span class="text-xl">🧳</span>
+                    <div>
+                        <div class="text-[11px] font-extrabold uppercase tracking-wide text-amber-700">Explorer Team (O)</div>
+                        <div class="text-sm font-extrabold text-slate-900">
+                            Wins: <span id="explorerWins" class="text-amber-700">0</span>
+                            <span class="mx-1 text-amber-300">|</span>
+                            Stars: <span id="explorerStars" class="text-amber-500">0</span> ⭐
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sound Toggle & Restart Buttons -->
+                <div class="flex items-center gap-2">
+                    <button id="soundToggleBtn" type="button" onclick="toggleSound()"
+                        class="travel-btn bg-teal-100 hover:bg-teal-200 text-teal-900 border-2 border-teal-300 rounded-2xl px-3.5 py-2.5 font-extrabold text-xs sm:text-sm shadow-sm">
+                        🔊 Sound: ON
+                    </button>
+                    <button id="restartBtn" type="button" onclick="resetGameBoard(true)"
+                        class="travel-btn bg-rose-100 hover:bg-rose-200 text-rose-900 border-2 border-rose-300 rounded-2xl px-3.5 py-2.5 font-extrabold text-xs sm:text-sm shadow-sm">
+                        🔄 Restart
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Flight Route Progress Indicator -->
+        <div class="mt-4 pt-3 border-t border-sky-100 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div class="flex items-center gap-2 text-xs sm:text-sm font-extrabold text-slate-800">
+                <span>🗺️ Flight Map Progress:</span>
+                <span id="progressText" class="bg-amber-100 text-amber-900 px-2.5 py-0.5 rounded-full">0 / 9 Stops Claimed</span>
+            </div>
+            <div class="w-full sm:w-64 h-3 bg-sky-100 rounded-full overflow-hidden border border-sky-200">
+                <div id="progressBar" class="h-full bg-gradient-to-r from-sky-400 via-teal-400 to-amber-400 rounded-full transition-all duration-300" style="width: 0%;"></div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Two-Column Arena -->
+    <main class="relative z-10 w-full max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-6 items-stretch flex-grow">
+
+        <!-- Left Column: Traditional 3x3 Travel Tic-Tac-Toe Board -->
+        <section class="lg:col-span-6 travel-card rounded-3xl p-4 sm:p-6 border-4 border-teal-200 flex flex-col justify-between">
+            <!-- Current Team & Step Banner -->
+            <div id="turnBanner" class="rounded-2xl p-3.5 sm:p-4 mb-4 border-2 bg-sky-50 border-sky-300 flex items-center justify-between gap-3 transition-colors">
+                <div class="flex items-center gap-3">
+                    <div id="turnAvatar" class="w-11 h-11 rounded-2xl bg-white border-2 border-sky-300 flex items-center justify-center text-2xl shadow-sm shrink-0">
+                        ✈️
+                    </div>
+                    <div>
+                        <div id="turnTitle" class="text-base sm:text-lg font-extrabold text-sky-800">
+                            ✈️ Sky Team (X)'s Turn!
+                        </div>
+                        <div id="turnSubtitle" class="text-xs sm:text-sm font-bold text-slate-700">
+                            Answer the travel grammar challenge first, then choose an open stop!
+                        </div>
+                    </div>
+                </div>
+                <span id="phasePill" class="hidden sm:inline-block bg-white/95 text-sky-800 border border-sky-200 text-xs font-extrabold px-3 py-1 rounded-full shrink-0">
+                    Step 1: Answer
+                </span>
+            </div>
+
+            <!-- 3x3 Travel Grid -->
+            <div id="gridBoard" class="grid grid-cols-3 gap-2.5 sm:gap-3.5 w-full max-w-[390px] aspect-square mx-auto my-auto">
+                <!-- Squares rendered dynamically via JS -->
+            </div>
+
+            <!-- Board Footer Legend -->
+            <div class="mt-5 pt-3 border-t border-sky-100 flex flex-wrap items-center justify-between gap-2 text-xs font-extrabold">
+                <span class="bg-sky-100 text-sky-900 px-3 py-1.5 rounded-xl border border-sky-200">
+                    ✈️ X = Sky Team
+                </span>
+                <span class="bg-amber-100 text-amber-900 px-3 py-1.5 rounded-xl border border-amber-200">
+                    🧳 O = Explorer Team
+                </span>
+                <span class="bg-teal-50 text-teal-900 px-3 py-1.5 rounded-xl border border-teal-200">
+                    🧭 Right Answer = Pick Stop!
+                </span>
+            </div>
+        </section>
+
+        <!-- Right Column: Grammar Challenge & Feedback Panel -->
+        <section class="lg:col-span-6 travel-card rounded-3xl p-4 sm:p-6 border-4 border-amber-200 flex flex-col justify-between">
+            <div>
+                <!-- Question Type & Travel Destination Header -->
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                    <span id="questionTypeBadge" class="bg-gradient-to-r from-sky-500 to-teal-500 text-white font-extrabold text-xs sm:text-sm px-3.5 py-1.5 rounded-full shadow-sm">
+                        ✈️ Choose the Correct Option
+                    </span>
+                    <span id="questionContextTag" class="bg-amber-50 text-amber-900 border border-amber-200 font-bold text-xs px-3 py-1 rounded-full">
+                        🧳 Boarding &amp; Weather
+                    </span>
+                </div>
+
+                <!-- Travel Boarding Card Prompt Box -->
+                <div class="bg-gradient-to-br from-sky-50/90 via-teal-50/75 to-amber-50/90 border-2 border-dashed border-sky-300 rounded-2xl p-4 sm:p-5 mb-4">
+                    <p id="questionPrompt" class="text-xs sm:text-sm font-extrabold text-sky-700 uppercase tracking-wide mb-1.5">
+                        Complete the travel sentence:
+                    </p>
+                    <p id="questionText" class="text-lg sm:text-xl md:text-2xl font-extrabold text-slate-900 leading-relaxed">
+                        I think it's going to rain. I ______ take my umbrella.
+                    </p>
+                </div>
+
+                <!-- Dynamic Answer Choices Container -->
+                <div id="answerControls" class="space-y-3">
+                    <!-- Populated dynamically via JS -->
+                </div>
+            </div>
+
+            <!-- Instant Feedback & Grammar Tip Area -->
+            <div class="mt-4">
+                <div id="feedbackBox" class="hidden rounded-2xl p-3.5 sm:p-4 border-2">
+                    <div class="flex items-start gap-3">
+                        <span id="feedbackEmoji" class="text-2xl sm:text-3xl shrink-0">✈️</span>
+                        <div>
+                            <div id="feedbackHeading" class="font-extrabold text-sm sm:text-base"></div>
+                            <p id="feedbackExplanation" class="text-xs sm:text-sm font-bold mt-0.5 opacity-90"></p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Quick Travel Rule Reminder -->
+                <div class="mt-3 bg-sky-50/90 border border-sky-200 rounded-2xl px-3.5 py-2.5 text-xs font-bold text-slate-800 flex items-center gap-2">
+                    <span class="text-base">🧭</span>
+                    <span>
+                        <strong>Travel Rule Tip:</strong> Use <strong>will</strong> for instant decisions, promises, offers &amp; guesses; use <strong>be going to</strong> for plans, intentions &amp; clear evidence!
+                    </span>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Teacher Credit Footer -->
+    <footer class="relative z-10 w-full max-w-6xl mx-auto mt-4 text-center">
+        <div class="inline-flex items-center gap-2 bg-white/95 border-2 border-sky-200 text-slate-800 font-extrabold text-xs sm:text-sm px-5 py-2 rounded-full shadow-sm">
+            <span>✈️</span>
+            <span>Created by T. Badria Alfalahi</span>
+            <span>🧳</span>
+        </div>
+    </footer>
+
+    <!-- Winning Celebration Modal -->
+    <div id="winModal" class="fixed inset-0 bg-slate-900/55 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 border-4 border-sky-300 shadow-2xl text-center relative overflow-hidden">
+            <div class="text-5xl sm:text-6xl mb-2">👑✈️🌍🏆</div>
+            <div class="inline-block bg-amber-100 text-amber-900 border border-amber-300 font-extrabold text-xs px-3.5 py-1 rounded-full mb-2">
+                +3 Bonus Stars Awarded! ⭐⭐⭐
+            </div>
+            <h2 class="text-2xl sm:text-3xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-sky-600 via-teal-600 to-amber-500 mb-2">
+                YOU ARE THE GRAMMAR CHAMPIONS!
+            </h2>
+            <p id="winnerMessage" class="text-slate-800 font-bold text-sm sm:text-base mb-6">
+                ✈️ Sky Team (X) completed a winning route and earned +3 bonus stars!
+            </p>
+            <button type="button" onclick="closeWinModalAndReplay()"
+                class="travel-btn w-full bg-gradient-to-r from-sky-500 via-teal-500 to-amber-500 hover:brightness-105 text-white font-extrabold py-3.5 rounded-2xl shadow-lg text-base sm:text-lg">
+                Play Again ✈️
+            </button>
+        </div>
+    </div>
+
+    <script>
+        /**
+         * Question bank built from the "WILL or BE GOING TO?" worksheet
+         * covering multiple choice, sentence completion, situation clues, and form swaps.
+         */
+        const QUESTION_BANK = [
+            {
+                type: 'mcq',
+                badge: '✈️ Choose the Correct Option',
+                context: '☔ Packing for the Trip',
+                prompt: 'Choose the correct option to complete the sentence:',
+                sentence: "I think it's going to rain. I ______ take my umbrella.",
+                options: ['will', 'be going to'],
+                correct: 'will',
+                explanation: 'Deciding to grab an umbrella right now is a decision made at the moment -> "will".'
+            },
+            {
+                type: 'mcq',
+                badge: '✈️ Choose the Correct Option',
+                context: '🎒 Helping a Travel Buddy',
+                prompt: 'Choose the correct option to complete the sentence:',
+                sentence: 'I ______ help you with your homework before the trip.',
+                options: ['will', 'be going to'],
+                correct: 'will',
+                explanation: 'Offering help to a friend uses "will".'
+            },
+            {
+                type: 'mcq',
+                badge: '✈️ Choose the Correct Option',
+                context: '⛈️ Flight Weather Alert',
+                prompt: 'Choose the correct option to complete the sentence:',
+                sentence: 'Look at those dark clouds! It ______ storm.',
+                options: ['will', 'be going to'],
+                correct: 'be going to',
+                explanation: 'Dark storm clouds give clear visual evidence right now -> "be going to" (is going to).'
+            },
+            {
+                type: 'mcq',
+                badge: '✈️ Choose the Correct Option',
+                context: '🇫🇷 Summer Vacation to France',
+                prompt: 'Choose the correct option to complete the sentence:',
+                sentence: 'She ______ travel to France this summer.',
+                options: ['will', 'be going to'],
+                correct: 'be going to',
+                explanation: 'Traveling to France this summer is a planned trip -> "be going to" (is going to).'
+            },
+            {
+                type: 'mcq',
+                badge: '✈️ Choose the Correct Option',
+                context: '⏰ Meeting at the Station',
+                prompt: 'Choose the correct option to complete the sentence:',
+                sentence: 'I promise I ______ be on time.',
+                options: ['will', 'be going to'],
+                correct: 'will',
+                explanation: 'Promises ("I promise...") use "will".'
+            },
+            {
+                type: 'mcq',
+                badge: '✈️ Choose the Correct Option',
+                context: '🛫 Smooth Takeoff',
+                prompt: 'Choose the correct option to complete the sentence:',
+                sentence: "Don't worry! Everything ______ be okay.",
+                options: ['will', 'be going to'],
+                correct: 'will',
+                explanation: 'Reassuring someone with a general prediction uses "will".'
+            },
+            {
+                type: 'mcq',
+                badge: '✈️ Choose the Correct Option',
+                context: '🗓️ Tour Schedule',
+                prompt: 'Choose the correct option to complete the sentence:',
+                sentence: 'They ______ have a meeting tomorrow.',
+                options: ['will', 'be going to'],
+                correct: 'be going to',
+                explanation: 'A scheduled meeting tomorrow is a plan/arrangement -> "be going to" (are going to).'
+            },
+            {
+                type: 'mcq',
+                badge: '✈️ Choose the Correct Option',
+                context: '☕ Airport Cafe Stop',
+                prompt: 'Choose the correct option to complete the sentence:',
+                sentence: 'I ______ add some sugar to the coffee.',
+                options: ['will', 'be going to'],
+                correct: 'will',
+                explanation: 'Adding sugar right as you make your coffee is an instant decision -> "will".'
+            },
+            {
+                type: 'mcq',
+                badge: '✈️ Choose the Correct Option',
+                context: '⚽ Sports Camp Dream',
+                prompt: 'Choose the correct option to complete the sentence:',
+                sentence: 'My brother is very good at soccer. He ______ be a great player one day.',
+                options: ['will', 'be going to'],
+                correct: 'be going to',
+                explanation: 'His strong soccer skill gives present evidence for a future outcome -> "be going to" (is going to).'
+            },
+            {
+                type: 'mcq',
+                badge: '✈️ Choose the Correct Option',
+                context: '🚆 Morning Train Departure',
+                prompt: 'Choose the correct option to complete the sentence:',
+                sentence: 'The train leaves at 8 a.m., so we ______ leave by 7:15.',
+                options: ['will', 'be going to'],
+                correct: 'be going to',
+                explanation: 'Leaving at 7:15 to catch the 8 a.m. train is a planned action -> "be going to" (are going to).'
+            },
+            {
+                type: 'mcq',
+                badge: '✈️ Choose the Correct Option',
+                context: '🎟️ Weekend Cinema Trip',
+                prompt: 'Choose the correct option to complete the sentence:',
+                sentence: 'We ______ go to the movies. Do you want to come?',
+                options: ['will', 'be going to'],
+                correct: 'be going to',
+                explanation: 'Inviting someone to an already planned outing uses "be going to" (are going to).'
+            },
+            {
+                type: 'mcq',
+                badge: '✈️ Choose the Correct Option',
+                context: '🏃‍♂️ Track & Field Trip',
+                prompt: 'Choose the correct option to complete the sentence:',
+                sentence: "I think he ______ win the race. He's very fast!",
+                options: ['will', 'be going to'],
+                correct: 'will',
+                explanation: 'Starting with "I think..." expresses a personal prediction -> "will".'
+            },
+            {
+                type: 'mcq',
+                badge: '✈️ Choose the Correct Option',
+                context: '🧭 Weekend Plans',
+                prompt: 'Choose the correct option to complete the sentence:',
+                sentence: 'What ______ you do this weekend?',
+                options: ['will', 'be going to'],
+                correct: 'be going to',
+                explanation: 'Asking about someone’s weekend plans uses "be going to" (are ... going to).'
+            },
+            {
+                type: 'mcq',
+                badge: '✈️ Choose the Correct Option',
+                context: '💡 Travel Idea',
+                prompt: 'Choose the correct option to complete the sentence:',
+                sentence: 'I ______ think about your idea.',
+                options: ['will', 'be going to'],
+                correct: 'will',
+                explanation: 'Deciding on the spot to consider an idea uses "will".'
+            },
+            {
+                type: 'mcq',
+                badge: '✈️ Choose the Correct Option',
+                context: '🧳 Carrying Luggage',
+                prompt: 'Choose the correct option to complete the sentence:',
+                sentence: 'Be careful! You ______ drop that!',
+                options: ['will', 'be going to'],
+                correct: 'be going to',
+                explanation: 'Warning someone about something happening right before your eyes uses "be going to" (are going to).'
+            },
+            {
+                type: 'mcq',
+                badge: '✈️ Choose the Correct Option',
+                context: '🧺 Park Picnic Outing',
+                prompt: 'Choose the correct option to complete the sentence:',
+                sentence: 'The weather is beautiful. We ______ have a picnic.',
+                options: ['will', 'be going to'],
+                correct: 'be going to',
+                explanation: 'Deciding on a picnic plan based on the nice weather -> "be going to" (are going to).'
+            },
+            {
+                type: 'mcq',
+                badge: '✈️ Choose the Correct Option',
+                context: '📚 Study Goal Before Exams',
+                prompt: 'Choose the correct option to complete the sentence:',
+                sentence: 'I ______ study harder for my next test.',
+                options: ['will', 'be going to'],
+                correct: 'be going to',
+                explanation: 'Setting a study goal is a personal intention -> "be going to" (am going to).'
+            },
+            {
+                type: 'mcq',
+                badge: '✈️ Choose the Correct Option',
+                context: '🍽️ Trying a New Cafe',
+                prompt: 'Choose the correct option to complete the sentence:',
+                sentence: 'That restaurant looks amazing! We ______ try it.',
+                options: ['will', 'be going to'],
+                correct: 'will',
+                explanation: 'Spotting a restaurant and deciding right then to try it uses "will".'
+            },
+            {
+                type: 'mcq',
+                badge: '✈️ Choose the Correct Option',
+                context: '🏡 Family Visit Next Month',
+                prompt: 'Choose the correct option to complete the sentence:',
+                sentence: 'My parents ______ visit us next month.',
+                options: ['will', 'be going to'],
+                correct: 'be going to',
+                explanation: 'A visit scheduled for next month is a plan -> "be going to" (are going to).'
+            },
+            {
+                type: 'mcq',
+                badge: '✈️ Choose the Correct Option',
+                context: '🩺 Feeling Better Soon',
+                prompt: 'Choose the correct option to complete the sentence:',
+                sentence: 'He has a fever. He ______ feel better soon.',
+                options: ['will', 'be going to'],
+                correct: 'will',
+                explanation: 'Expressing hope/prediction that someone will recover soon uses "will".'
+            },
+
+            // Part A inspired items: Rewrite / Swap form
+            {
+                type: 'rewrite',
+                badge: '🔁 Rewrite Using the Other Form',
+                context: '🎸 Hobby Plan Swap',
+                prompt: 'Swap "going to" to "will" in: "I\'m going to learn how to play the guitar."',
+                sentence: "Original: “I'm going to learn how to play the guitar.”",
+                hint: 'Change "am going to" -> "will"',
+                options: [
+                    'I will learn how to play the guitar.',
+                    'I will learning how to play the guitar.'
+                ],
+                correct: 'I will learn how to play the guitar.',
+                explanation: 'After "will", always use the base verb "learn" (never "-ing").'
+            },
+            {
+                type: 'rewrite',
+                badge: '🔁 Rewrite Using the Other Form',
+                context: '☀️ Sunny Day Prediction',
+                prompt: 'Swap "will" to "be going to" in: "I think it will be sunny tomorrow."',
+                sentence: 'Original: “I think it will be sunny tomorrow.”',
+                hint: 'Use "is going to be"',
+                options: [
+                    'It is going to be sunny tomorrow.',
+                    'It going to be sunny tomorrow.'
+                ],
+                correct: 'It is going to be sunny tomorrow.',
+                explanation: 'With "it", the form is "is going to be".'
+            },
+            {
+                type: 'rewrite',
+                badge: '🔁 Rewrite Using the Other Form',
+                context: '👵 Grandparents Trip',
+                prompt: 'Swap "will" to "be going to" in: "We will visit our grandparents next weekend."',
+                sentence: 'Original: “We will visit our grandparents next weekend.”',
+                hint: 'Use "are going to visit"',
+                options: [
+                    'We are going to visit our grandparents next weekend.',
+                    'We is going to visit our grandparents next weekend.'
+                ],
+                correct: 'We are going to visit our grandparents next weekend.',
+                explanation: 'With "we", use "are going to + base verb" -> "are going to visit".'
+            },
+
+            // Part B inspired items: Identify situation type
+            {
+                type: 'situation',
+                badge: '🧭 Identify the Situation',
+                context: '🧳 Carrying Travel Bags',
+                prompt: 'What situation does this sentence show? "I will help you carry those bags."',
+                sentence: '“I will help you carry those bags.”',
+                options: [
+                    'An offer or promise',
+                    'Clear visual evidence',
+                    'A future fact'
+                ],
+                correct: 'An offer or promise',
+                explanation: 'Offering to carry someone’s bags is an offer/decision made at the moment.'
+            },
+            {
+                type: 'situation',
+                badge: '🧭 Identify the Situation',
+                context: '🐕 Watch Out on the Path',
+                prompt: 'What situation does this sentence show? "Look at that dog! It\'s going to bite you!"',
+                sentence: '“Look at that dog! It\'s going to bite you!”',
+                options: [
+                    'Prediction with clear evidence',
+                    'A promise made earlier',
+                    'A general truth'
+                ],
+                correct: 'Prediction with clear evidence',
+                explanation: 'Saying "Look at that dog!" shows clear present evidence.'
+            }
+        ];
+
+        const WIN_LINES = [
+            [0, 1, 2], [3, 4, 5], [6, 7, 8], // Rows
+            [0, 3, 6], [1, 4, 7], [2, 5, 8], // Columns
+            [0, 4, 8], [2, 4, 6]             // Diagonals
+        ];
+
+        // Game state
+        let board = Array(9).fill(null);     // 'X' (Sky Team) | 'O' (Explorer Team) | null
+        let currentTeam = 'X';               // 'X' or 'O'
+        let awaitingStopChoice = false;      // True after answering correctly
+        let activeQuestion = null;
+        let questionDeck = [];
+        let gameOver = false;
+        let soundEnabled = true;
+
+        let stats = {
+            skyWins: 0,
+            explorerWins: 0,
+            skyStars: 0,
+            explorerStars: 0
+        };
+
+        // Offline Web Audio synthesizer for cheerful sound effects
+        let audioCtx = null;
+        function ensureAudio() {
+            if (!soundEnabled) return null;
+            if (!audioCtx) {
+                const AudioCtx = window.AudioContext || window.webkitAudioContext;
+                if (AudioCtx) audioCtx = new AudioCtx();
+            }
+            if (audioCtx && audioCtx.state === 'suspended') {
+                audioCtx.resume().catch(() => {});
+            }
+            return audioCtx;
+        }
+
+        function playSound(effect) {
+            if (!soundEnabled) return;
+            try {
+                const ctx = ensureAudio();
+                if (!ctx) return;
+                const now = ctx.currentTime;
+
+                if (effect === 'correct') {
+                    [523.25, 659.25, 783.99, 1046.5].forEach((freq, idx) => {
+                        const osc = ctx.createOscillator();
+                        const gain = ctx.createGain();
+                        osc.type = 'triangle';
+                        osc.frequency.setValueAtTime(freq, now + idx * 0.07);
+                        gain.gain.setValueAtTime(0.12, now + idx * 0.07);
+                        gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.07 + 0.22);
+                        osc.connect(gain);
+                        gain.connect(ctx.destination);
+                        osc.start(now + idx * 0.07);
+                        osc.stop(now + idx * 0.07 + 0.24);
+                    });
+                } else if (effect === 'wrong') {
+                    [311.13, 233.08].forEach((freq, idx) => {
+                        const osc = ctx.createOscillator();
+                        const gain = ctx.createGain();
+                        osc.type = 'sine';
+                        osc.frequency.setValueAtTime(freq, now + idx * 0.12);
+                        gain.gain.setValueAtTime(0.11, now + idx * 0.12);
+                        gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.12 + 0.22);
+                        osc.connect(gain);
+                        gain.connect(ctx.destination);
+                        osc.start(now + idx * 0.12);
+                        osc.stop(now + idx * 0.12 + 0.24);
+                    });
+                } else if (effect === 'stamp') {
+                    const osc = ctx.createOscillator();
+                    const gain = ctx.createGain();
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(587.33, now);
+                    osc.frequency.exponentialRampToValueAtTime(880, now + 0.12);
+                    gain.gain.setValueAtTime(0.13, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.15);
+                    osc.connect(gain);
+                    gain.connect(ctx.destination);
+                    osc.start(now);
+                    osc.stop(now + 0.16);
+                } else if (effect === 'win') {
+                    [523.25, 659.25, 783.99, 1046.5, 1318.5].forEach((freq, idx) => {
+                        const osc = ctx.createOscillator();
+                        const gain = ctx.createGain();
+                        osc.type = 'triangle';
+                        osc.frequency.setValueAtTime(freq, now + idx * 0.1);
+                        gain.gain.setValueAtTime(0.14, now + idx * 0.1);
+                        gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.1 + 0.35);
+                        osc.connect(gain);
+                        gain.connect(ctx.destination);
+                        osc.start(now + idx * 0.1);
+                        osc.stop(now + idx * 0.1 + 0.36);
+                    });
+                }
+            } catch (_) {}
+        }
+
+        function toggleSound() {
+            soundEnabled = !soundEnabled;
+            const btn = document.getElementById('soundToggleBtn');
+            btn.textContent = soundEnabled ? '🔊 Sound: ON' : '🔇 Sound: OFF';
+            if (soundEnabled) {
+                ensureAudio();
+                playSound('stamp');
+            }
+        }
+
+        function refillDeck() {
+            questionDeck = [...QUESTION_BANK];
+            for (let i = questionDeck.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [questionDeck[i], questionDeck[j]] = [questionDeck[j], questionDeck[i]];
+            }
+        }
+
+        function drawQuestion() {
+            if (questionDeck.length === 0) {
+                refillDeck();
+            }
+            return questionDeck.pop();
+        }
+
+        function updateScoreboardUI() {
+            document.getElementById('skyWins').textContent = stats.skyWins;
+            document.getElementById('explorerWins').textContent = stats.explorerWins;
+            document.getElementById('skyStars').textContent = stats.skyStars;
+            document.getElementById('explorerStars').textContent = stats.explorerStars;
+        }
+
+        function updateProgressUI() {
+            const claimed = board.filter(Boolean).length;
+            document.getElementById('progressText').textContent = `${claimed} / 9 Stops Claimed`;
+            document.getElementById('progressBar').style.width = `${(claimed / 9) * 100}%`;
+        }
+
+        function updateTurnBannerUI() {
+            const banner = document.getElementById('turnBanner');
+            const avatar = document.getElementById('turnAvatar');
+            const title = document.getElementById('turnTitle');
+            const subtitle = document.getElementById('turnSubtitle');
+            const pill = document.getElementById('phasePill');
+
+            const isSky = currentTeam === 'X';
+            banner.className = isSky
+                ? 'rounded-2xl p-3.5 sm:p-4 mb-4 border-2 bg-sky-50 border-sky-300 flex items-center justify-between gap-3 transition-colors'
+                : 'rounded-2xl p-3.5 sm:p-4 mb-4 border-2 bg-amber-50 border-amber-300 flex items-center justify-between gap-3 transition-colors';
+
+            avatar.className = isSky
+                ? 'w-11 h-11 rounded-2xl bg-white border-2 border-sky-300 flex items-center justify-center text-2xl shadow-sm shrink-0'
+                : 'w-11 h-11 rounded-2xl bg-white border-2 border-amber-300 flex items-center justify-center text-2xl shadow-sm shrink-0';
+            avatar.textContent = isSky ? '✈️' : '🧳';
+
+            title.className = isSky
+                ? 'text-base sm:text-lg font-extrabold text-sky-800'
+                : 'text-base sm:text-lg font-extrabold text-amber-800';
+            title.textContent = isSky
+                ? "✈️ Sky Team (X)'s Turn!"
+                : "🧳 Explorer Team (O)'s Turn!";
+
+            if (gameOver) {
+                subtitle.textContent = 'Route completed! Start another round anytime.';
+                pill.textContent = 'Finished';
+            } else if (awaitingStopChoice) {
+                subtitle.textContent = 'Correct! Tap any open stop on the 3×3 grid to claim it!';
+                pill.textContent = 'Step 2: Pick Stop';
+            } else {
+                subtitle.textContent = 'Answer the grammar question first to earn a stop on the map!';
+                pill.textContent = 'Step 1: Answer';
+            }
+        }
+
+        function renderBoard() {
+            const grid = document.getElementById('gridBoard');
+            grid.innerHTML = '';
+
+            for (let i = 0; i < 9; i++) {
+                const cellVal = board[i];
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.id = `square-${i}`;
+                btn.setAttribute('aria-label', `Stop ${i + 1}${cellVal ? `, claimed by ${cellVal}` : ', open'}`);
+
+                const canPickNow = !cellVal && awaitingStopChoice && !gameOver;
+
+                let styleClass = 'travel-btn rounded-3xl border-4 flex flex-col items-center justify-center font-extrabold shadow-sm transition-all ';
+                if (cellVal === 'X') {
+                    styleClass += 'bg-gradient-to-br from-sky-50 to-cyan-100 border-sky-400 text-sky-700 cursor-default';
+                    btn.innerHTML = `
+                        <span class="stamp-pop text-4xl sm:text-6xl leading-none">✕</span>
+                        <span class="text-[10px] sm:text-xs font-extrabold text-sky-600 mt-1">✈️ Sky</span>
+                    `;
+                } else if (cellVal === 'O') {
+                    styleClass += 'bg-gradient-to-br from-amber-50 to-yellow-100 border-amber-400 text-amber-700 cursor-default';
+                    btn.innerHTML = `
+                        <span class="stamp-pop text-4xl sm:text-6xl leading-none">◯</span>
+                        <span class="text-[10px] sm:text-xs font-extrabold text-amber-700 mt-1">🧳 Explorer</span>
+                    `;
+                } else if (canPickNow) {
+                    styleClass += currentTeam === 'X'
+                        ? 'bg-sky-50/90 hover:bg-sky-100 border-dashed border-sky-400 ring-2 ring-sky-300 cursor-pointer'
+                        : 'bg-amber-50/90 hover:bg-amber-100 border-dashed border-amber-400 ring-2 ring-amber-300 cursor-pointer';
+                    btn.innerHTML = `
+                        <span class="text-lg sm:text-xl font-extrabold text-teal-700">🧭</span>
+                        <span class="text-[10px] sm:text-xs font-extrabold text-teal-800 mt-0.5">Stop #${i + 1}</span>
+                    `;
+                } else {
+                    styleClass += 'bg-white/95 border-sky-200/80 text-sky-300 cursor-not-allowed';
+                    btn.innerHTML = `
+                        <span class="text-lg sm:text-2xl font-bold text-sky-200">${i + 1}</span>
+                    `;
+                }
+
+                btn.className = styleClass;
+                btn.disabled = !canPickNow;
+                btn.addEventListener('click', () => handleSquareSelection(i));
+                grid.appendChild(btn);
+            }
+        }
+
+        function renderQuestionPanel(q) {
+            document.getElementById('questionTypeBadge').textContent = q.badge;
+            document.getElementById('questionContextTag').textContent = q.context;
+            document.getElementById('questionPrompt').textContent = q.prompt;
+            document.getElementById('questionText').textContent = q.sentence;
+
+            const controls = document.getElementById('answerControls');
+            controls.innerHTML = '';
+
+            if (q.hint) {
+                const hintEl = document.createElement('div');
+                hintEl.className = 'text-xs font-extrabold text-teal-900 bg-teal-50 border border-teal-200 rounded-xl px-3 py-1.5 inline-block';
+                hintEl.textContent = `🧭 Clue: ${q.hint}`;
+                controls.appendChild(hintEl);
+            }
+
+            const optionsGrid = document.createElement('div');
+            optionsGrid.className = q.options.length === 3
+                ? 'grid grid-cols-1 gap-2.5'
+                : 'grid grid-cols-1 sm:grid-cols-2 gap-3';
+
+            const optionStyles = [
+                'bg-sky-50 hover:bg-sky-100 border-sky-300 text-slate-900',
+                'bg-amber-50 hover:bg-amber-100 border-amber-300 text-slate-900',
+                'bg-teal-50 hover:bg-teal-100 border-teal-300 text-slate-900'
+            ];
+
+            q.options.forEach((opt, idx) => {
+                const optBtn = document.createElement('button');
+                optBtn.type = 'button';
+                optBtn.className = `travel-btn border-3 rounded-2xl p-3.5 sm:p-4 text-left font-extrabold text-sm sm:text-base shadow-sm flex items-center gap-3 ${optionStyles[idx % optionStyles.length]}`;
+                const letter = String.fromCharCode(65 + idx);
+                optBtn.innerHTML = `
+                    <span class="w-8 h-8 rounded-xl bg-white border border-sky-200 text-sky-800 font-extrabold text-sm flex items-center justify-center shrink-0">
+                        ${letter}
+                    </span>
+                    <span>${opt}</span>
+                `;
+                optBtn.addEventListener('click', () => handleAnswerSubmit(opt, optBtn));
+                optionsGrid.appendChild(optBtn);
+            });
+
+            controls.appendChild(optionsGrid);
+            document.getElementById('feedbackBox').classList.add('hidden');
+        }
+
+        function disableAnswerButtons() {
+            document.querySelectorAll('#answerControls button').forEach(btn => {
+                btn.disabled = true;
+            });
+        }
+
+        function showFeedback(isCorrect, heading, explanation) {
+            const fb = document.getElementById('feedbackBox');
+            const emoji = document.getElementById('feedbackEmoji');
+            const title = document.getElementById('feedbackHeading');
+            const text = document.getElementById('feedbackExplanation');
+
+            fb.classList.remove('hidden');
+            if (isCorrect) {
+                fb.className = 'rounded-2xl p-3.5 sm:p-4 border-2 bg-teal-50 border-teal-300 text-teal-950 block';
+                emoji.textContent = '✈️';
+                title.textContent = heading || 'Correct! Great Trip! ✈️';
+            } else {
+                fb.className = 'rounded-2xl p-3.5 sm:p-4 border-2 bg-rose-50 border-rose-300 text-rose-950 block';
+                emoji.textContent = '🧭';
+                title.textContent = heading || 'Oops! Try Again! 🧭';
+            }
+            text.textContent = explanation;
+        }
+
+        function handleAnswerSubmit(chosenOption, clickedBtn) {
+            if (gameOver || awaitingStopChoice || !activeQuestion) return;
+
+            disableAnswerButtons();
+            const isCorrect = chosenOption === activeQuestion.correct;
+
+            if (isCorrect) {
+                playSound('correct');
+                clickedBtn.classList.add('ring-4', 'ring-teal-300', 'bg-teal-100', 'border-teal-500');
+                awaitingStopChoice = true;
+
+                if (currentTeam === 'X') {
+                    stats.skyStars += 1;
+                } else {
+                    stats.explorerStars += 1;
+                }
+                updateScoreboardUI();
+                updateTurnBannerUI();
+                renderBoard();
+
+                showFeedback(
+                    true,
+                    'Correct! Smooth Takeoff! ✈️ (+1 ⭐)',
+                    `${activeQuestion.explanation} Pick any open stop on the board!`
+                );
+            } else {
+                playSound('wrong');
+                clickedBtn.classList.add('ring-4', 'ring-rose-200', 'bg-rose-100', 'border-rose-400');
+
+                const missedTeam = currentTeam;
+                showFeedback(
+                    false,
+                    'Oops! Off Course! 🧭',
+                    `${activeQuestion.explanation} Turn passes to ${missedTeam === 'X' ? 'Explorer Team (O)' : 'Sky Team (X)'}!`
+                );
+
+                currentTeam = missedTeam === 'X' ? 'O' : 'X';
+                awaitingStopChoice = false;
+                updateTurnBannerUI();
+                renderBoard();
+
+                setTimeout(() => {
+                    if (!gameOver && !awaitingStopChoice) {
+                        activeQuestion = drawQuestion();
+                        renderQuestionPanel(activeQuestion);
+                    }
+                }, 1350);
+            }
+        }
+
+        function handleSquareSelection(index) {
+            if (gameOver || !awaitingStopChoice || board[index] !== null) return;
+
+            playSound('stamp');
+            board[index] = currentTeam;
+            awaitingStopChoice = false;
+            updateProgressUI();
+            renderBoard();
+
+            const winLine = checkWinner();
+            if (winLine) {
+                highlightWinningLine(winLine);
+                handleTeamWin(currentTeam);
+                return;
+            }
+
+            if (board.every(cell => cell !== null)) {
+                handleDraw();
+                return;
+            }
+
+            currentTeam = currentTeam === 'X' ? 'O' : 'X';
+            activeQuestion = drawQuestion();
+            updateTurnBannerUI();
+            renderBoard();
+            renderQuestionPanel(activeQuestion);
+        }
+
+        function checkWinner() {
+            for (const line of WIN_LINES) {
+                const [a, b, c] = line;
+                if (board[a] && board[a] === board[b] && board[a] === board[c]) {
+                    return line;
+                }
+            }
+            return null;
+        }
+
+        function highlightWinningLine(line) {
+            line.forEach(idx => {
+                const el = document.getElementById(`square-${idx}`);
+                if (el) el.classList.add('win-route-square');
+            });
+        }
+
+        function launchTravelConfetti() {
+            const icons = ['✈️', '🧳', '🧭', '🌍', '⭐', '🎫', '👑'];
+            for (let i = 0; i < 36; i++) {
+                const piece = document.createElement('div');
+                piece.className = 'travel-confetti text-xl sm:text-2xl';
+                piece.textContent = icons[i % icons.length];
+                piece.style.left = `${Math.random() * 100}vw`;
+                piece.style.animationDuration = `${2.2 + Math.random() * 2}s`;
+                piece.style.animationDelay = `${Math.random() * 0.6}s`;
+                document.body.appendChild(piece);
+                setTimeout(() => piece.remove(), 4600);
+            }
+        }
+
+        function handleTeamWin(winnerTeam) {
+            gameOver = true;
+            playSound('win');
+            launchTravelConfetti();
+
+            if (winnerTeam === 'X') {
+                stats.skyWins += 1;
+                stats.skyStars += 3;
+            } else {
+                stats.explorerWins += 1;
+                stats.explorerStars += 3;
+            }
+            updateScoreboardUI();
+            updateTurnBannerUI();
+
+            const teamLabel = winnerTeam === 'X' ? '✈️ Sky Team (X)' : '🧳 Explorer Team (O)';
+            document.getElementById('winnerMessage').textContent =
+                `${teamLabel} completed a winning route and earned +3 bonus stars!`;
+
+            const modal = document.getElementById('winModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function handleDraw() {
+            gameOver = true;
+            updateTurnBannerUI();
+            showFeedback(
+                false,
+                'It’s a Draw! 🤝🌍',
+                'All 9 stops on the map are claimed! Click "Restart" to play another round.'
+            );
+        }
+
+        function closeWinModalAndReplay() {
+            const modal = document.getElementById('winModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            resetGameBoard(false);
+        }
+
+        function resetGameBoard(alternateStarter) {
+            board = Array(9).fill(null);
+            awaitingStopChoice = false;
+            gameOver = false;
+            if (alternateStarter) {
+                currentTeam = currentTeam === 'X' ? 'O' : 'X';
+            } else {
+                currentTeam = 'X';
+            }
+            refillDeck();
+            activeQuestion = drawQuestion();
+            updateProgressUI();
+            updateTurnBannerUI();
+            renderBoard();
+            renderQuestionPanel(activeQuestion);
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            refillDeck();
+            activeQuestion = drawQuestion();
+            updateScoreboardUI();
+            updateProgressUI();
+            updateTurnBannerUI();
+            renderBoard();
+            renderQuestionPanel(activeQuestion);
+        });
+    </script>
+</body>
+</html>
